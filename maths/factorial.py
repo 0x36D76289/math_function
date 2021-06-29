@@ -11,7 +11,7 @@ def defnumber() -> int:
 def factorial(number: int) -> int:
     result = 1
     for i in range(1, number):
-        result *= i
+        result *= i+1
     return result
 
 if __name__ == "__main__":
