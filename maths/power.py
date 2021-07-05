@@ -28,4 +28,4 @@ def power(number: int, power: int) -> int:
 if __name__ == "__main__":
     number = defnumber()
     powers = defpower()
-    print(f"{number}**{powers}\t = {power(number, powers)}")
+    print(f"{number}^{powers} = {power(number, powers)}")

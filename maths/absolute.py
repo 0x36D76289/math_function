@@ -12,4 +12,5 @@ def defnumber() -> int:
     return number
 
 if __name__ == "__main__":
-    print(absolute(defnumber()))
+    number = defnumber()
+    print(f"|{number}| = {absolute(number)}")

@@ -1,16 +1,14 @@
 from math import *
 
-def pi(p: int) -> float:
+def pi(N: int) -> float:
     n = 6
-    p1 = 6
-    p2 = 4*sqrt(3)
-    a = p1/2
-    b = p2/2
-    while (b-a)>10**(-p):
+    a = 3
+    b = (4*sqrt(3))/2
+    while (b-a)>10**(-N):
         n += 1
         a = n*sin(radians(180/n))
         b = n*tan(radians(180/n))
-    a = round(a, p)
+    a = round(a, N)
     return a
 
 def defnumber() -> int:
@@ -23,4 +21,5 @@ def defnumber() -> int:
     return number
 
 if __name__ == "__main__":
-    print(pi(defnumber()))
+    number = defnumber()
+    print(f"π ≈ {pi(number)}")
