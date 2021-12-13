@@ -1,16 +1,13 @@
+def absolut(x:int) -> int:
+    if x < 0:
+        return -x
+    return x
 
-def absolute(N: int) -> int:
-    if N < 0:
-        return -N
-    return N
+def main():
+    # demande à l'utilisateur d'entrer un nombre
+    x = int(input("Entrez un nombre: "))
+    # affiche le résultat de la fonction absolut
+    print(absolut(x))
 
-def defnumber() -> int:
-    try:
-        number = int(input("A number : "))
-    except ValueError:
-        return defnumber()
-    return number
-
-if __name__ == "__main__":
-    number = defnumber()
-    print(f"|{number}| = {absolute(number)}")
+if __name__ == '__main__':
+    main()

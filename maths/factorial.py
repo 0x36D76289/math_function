@@ -1,19 +1,18 @@
 
-def defnumber() -> int:
-    try:
-        number = int(input("A number : "))
-        if number < 0:
-            raise ValueError
-    except ValueError:
-        return defnumber()
-    return number
+def factorial_rec(number: int) -> int:
+    """ number: eniter à calculer
+        -> entier
+    calcul de la factorielle de number
+    """
+    if number == 0:
+        return 1
+    return number * factorial_rec(number-1)
 
-def factorial(number: int) -> int:
-    result = 1
-    for i in range(1, number):
-        result *= i+1
-    return result
+def main():
+    # demande à l'utilisateur d'entrer un nombre
+    number = int(input("Entrez un nombre: "))
+    # affiche le résultat
+    print(factorial_rec(number))
 
 if __name__ == "__main__":
-    number = defnumber()
-    print(f"{number}! = {factorial(number)}")
+    main()

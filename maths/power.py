@@ -1,31 +1,21 @@
 
-def defnumber() -> int:
-    try:
-        number = int(input("A number : "))
-        if number < 0:
-            raise ValueError
-    except ValueError:
-        return defnumber()
-    return number
-
-def defpower() -> int:
-    try:
-        power = int(input("A power : "))
-        if power < 0:
-            raise ValueError
-    except ValueError:
-        return defpower()
-    return power
-
-def power(number: int, power: int) -> int:
-    if power == 0:
+def float_power(base:float, exponent: float) -> float:
+    """ base: valeur de la base, exponent: valeur de l'exposant
+        -> float
+    calcul la valeur de la base au carré
+    """
+    if exponent == 0:
         return 1
-    result = 1  
-    for i in range(power):
-        result *= number
-    return result
+    else:
+        return base * float_power(base, exponent - 1)
+
+def main():
+    # demande à l'utilistaeur de saisir la base et l'exposant
+    base = float(input("base: "))
+    exponent = float(input("exposant: "))
+
+    # affiche le résultat
+    print(float_power(base, exponent))
 
 if __name__ == "__main__":
-    number = defnumber()
-    powers = defpower()
-    print(f"{number}^{powers} = {power(number, powers)}")
+    main()

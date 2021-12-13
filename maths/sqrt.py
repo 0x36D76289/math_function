@@ -1,19 +1,20 @@
 
-def defnumber() -> int:
-    try:
-        number = int(input("A number : "))
-        if number <= 0:
-            raise ValueError
-    except ValueError:
-        return defnumber()
-    return number
+def sqrt(n:int) -> float:
+    """
+    Returns the square root of n.
+    """
+    x = n
+    y = 1
+    while x > y:
+        x = (x + y) // 2
+        y = n // x
+    return x
 
-def sqrt(N: int) ->  float:
-    R = 1
-    for i in range(10000):
-        R = (1/2)*(R+N/R)
-    return R
+def main():
+    # Demande à l'utisateur entrer un nombre
+    n = int(input("Entrez un nombre: "))
+    # Affiche le résultat
+    print("La racine carré de", n, "est", sqrt(n))
 
-if __name__ == "__main__":
-    number = defnumber()
-    print(f"√{number} ≈ {sqrt(number)}")
+if __name__ == '__main__':
+    main()

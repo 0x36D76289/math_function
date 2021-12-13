@@ -1,25 +1,19 @@
-from math import *
 
-def pi(N: int) -> float:
-    n = 6
-    a = 3
-    b = (4*sqrt(3))/2
-    while (b-a)>10**(-N):
-        n += 1
-        a = n*sin(radians(180/n))
-        b = n*tan(radians(180/n))
-    a = round(a, N)
-    return a
+def calcul_pi(n:int) -> float:
+    """ n est le nombre de termes de la série de pi
+        -> float
+    Calcul de pi par la formule de Leibniz
+    """
+    pi = 0
+    for k in range(n):
+        pi += (-1)**k / (2*k + 1)
+    return pi * 4
 
-def defnumber() -> int:
-    try:
-        number = int(input("A number : "))
-        if number <= 0:
-            raise ValueError
-    except ValueError:
-        return defnumber()
-    return number
+def main():
+    # demande à l'utilisateur d'entrer un nombre
+    n = int(input("Entrez un nombre entier positif : "))
+    # affiche le résultat
+    print("Le nombre de termes de la série de pi est :", calcul_pi(n))
 
 if __name__ == "__main__":
-    number = defnumber()
-    print(f"π ≈ {pi(number)}")
+    main()
